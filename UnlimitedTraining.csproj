@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="Directory.Build.local.props" Condition="Exists('$(MSBuildThisFileDirectory)Directory.Build.local.props')" />
+
+  <PropertyGroup>
+    <TargetFramework>net35</TargetFramework>
+    <Version>1.0.0</Version>
+    <AssemblyTitle>Unlimited Training</AssemblyTitle>
+    <Description>Removes the per-level skill training limit in Tyranny.</Description>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <Deterministic>true</Deterministic>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <GameDir Condition="'$(GameDir)' == ''">$(MSBuildProgramFiles32)\Steam\steamapps\common\Tyranny</GameDir>
+    <ManagedDir>$(GameDir)\Data\Managed</ManagedDir>
+    <CoreDir>$(GameDir)\BepInEx\core</CoreDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="Plugin.cs;TrainingPatches.cs" />
+    <Reference Include="Assembly-CSharp" HintPath="$(ManagedDir)\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="Assembly-CSharp-firstpass" HintPath="$(ManagedDir)\Assembly-CSharp-firstpass.dll" Private="false" />
+    <Reference Include="UnityEngine" HintPath="$(ManagedDir)\UnityEngine.dll" Private="false" />
+    <Reference Include="BepInEx" HintPath="$(CoreDir)\BepInEx.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(CoreDir)\0Harmony.dll" Private="false" />
+  </ItemGroup>
+
+  <Target Name="CheckGameFiles" BeforeTargets="PrepareForBuild">
+    <Error Condition="'%(Reference.HintPath)' != '' and !Exists('%(Reference.HintPath)')"
+           Text="Missing dependency '%(Reference.HintPath)'. Check GameDir and the BepInEx installation." />
+  </Target>
+
+  <Target Name="Package" DependsOnTargets="Build">
+    <PropertyGroup>
+      <PackageRoot>$(IntermediateOutputPath)package</PackageRoot>
+      <PluginFolder>$(PackageRoot)\BepInEx\plugins\$(AssemblyName)</PluginFolder>
+    </PropertyGroup>
+    <ItemGroup>
+      <UnexpectedFile Include="$(PackageRoot)\**\*" Exclude="$(PluginFolder)\$(TargetFileName)" />
+    </ItemGroup>
+    <Error Condition="'@(UnexpectedFile)' != ''"
+           Text="Unexpected files in the package folder. Check $(PackageRoot) before packaging." />
+    <MakeDir Directories="$(PluginFolder);dist" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(PluginFolder)" />
+    <!-- A fixed ZIP timestamp makes archives reproducible across clean builds. -->
+    <Touch Files="$(PluginFolder)\$(TargetFileName)" Time="1980-01-01T00:00:00" />
+    <ZipDirectory SourceDirectory="$(PackageRoot)" DestinationFile="dist\$(AssemblyName)-$(Version).zip" Overwrite="true" />
+  </Target>
+</Project>
