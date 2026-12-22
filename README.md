@@ -8,11 +8,23 @@ Trainers still charge the usual price and teach only the skills they offer, up t
 
 The BepInEx plugin ID and HarmonyX patch owner are both `tyranny.unlimitedtraining`.
 
+## Compatibility
+
+Unlimited Training does not check the game version or storefront. It makes no calls to Steamworks or GOG Galaxy.
+
+| Edition | Test status |
+| --- | --- |
+| Steam on 64-bit Windows | Confirmed working with Tyranny `1.2.1.160`. |
+| GOG | **Not yet tested.** |
+| Other game versions or storefronts | Untested. |
+
+Even if two editions report the same version number, their game code may differ. BepInEx must be able to load the plugin, and the training methods in `Assembly-CSharp.dll` must match the instruction patterns that the HarmonyX patches expect.
+
 ## Requirements
 
 ### To play
 
-- **Tyranny** for Windows, Steam edition (64-bit).
+- **Tyranny** for 64-bit Windows.
 - **BepInEx 5** for 64-bit Windows with HarmonyX. The mod was tested with BepInEx 5.4.23.6 and HarmonyX 2.9.0.0.
 
 ### To build or run tests
@@ -51,7 +63,7 @@ After you remove the mod, the game uses each character's saved balance again. Mo
 
 Open PowerShell in the folder containing [UnlimitedTraining.csproj](UnlimitedTraining.csproj). The project reads the game assemblies from `Data\Managed` and the BepInEx and HarmonyX assemblies from `BepInEx\core`.
 
-The project looks for Tyranny in Steam's default library under Program Files (x86). Run the command for the output you want.
+By default, the build looks for Tyranny in Steam's library under Program Files (x86). The installed plugin does not use this path. Run the command for the output you want.
 
 ```powershell
 # Build the plugin at bin\Release\net35\UnlimitedTraining.dll
@@ -61,7 +73,7 @@ dotnet build -c Release
 dotnet build -c Release -t:Package
 ```
 
-If you use a different Steam library, pass the folder containing `Tyranny.exe` as `GameDir`.
+If Tyranny is installed elsewhere, pass the folder containing `Tyranny.exe` as `GameDir`.
 
 ```powershell
 $gameDir = Read-Host "Path to the folder containing Tyranny.exe"
