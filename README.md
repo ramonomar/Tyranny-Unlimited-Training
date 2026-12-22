@@ -28,11 +28,9 @@ Even editions with the same version number can have different game code. BepInEx
 
 ## Installation
 
-1. Close Tyranny and open the folder containing `Tyranny.exe`.
-2. If you haven't installed BepInEx 5 yet, extract [`BepInEx_win_x64_5.4.23.6.zip`](https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.6/BepInEx_win_x64_5.4.23.6.zip) into the game folder, launch Tyranny once, and close it.
-3. Download [`UnlimitedTraining-1.0.0.zip`](https://github.com/ramonomar/Tyranny-Unlimited-Training/releases/download/v1.0.0/UnlimitedTraining-1.0.0.zip) and extract it into the game folder. Replace the old DLL if prompted.
-4. Check that the DLL is at `BepInEx\plugins\UnlimitedTraining\UnlimitedTraining.dll`. Keep only one copy of this DLL under `BepInEx\plugins`.
-5. Launch Tyranny and [verify the installation](#verify-the-installation).
+1. Download [`UnlimitedTraining-1.0.0.zip`](https://github.com/ramonomar/Tyranny-Unlimited-Training/releases/download/v1.0.0/UnlimitedTraining-1.0.0.zip) and extract it into the game folder. Replace the old DLL if prompted.
+2. Check that the DLL is at `BepInEx\plugins\UnlimitedTraining\UnlimitedTraining.dll`. Keep only one copy of this DLL under `BepInEx\plugins`.
+3. Launch Tyranny and [verify the installation](#verify-the-installation).
 
 The ZIP contains only the plugin DLL in its installation folder. Leave the game assemblies and BepInEx core files in place. No configuration is required.
 
